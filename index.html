@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Very Own Website</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            min-height: 100vh;
+            background-color: #0b0d14;
+            color: #ffffff;
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Gemini Vibrant Aurora Blobs */
+        .aurora-bg {
+            position: absolute;
+            inset: 0;
+            overflow: hidden;
+            z-index: 0;
+            filter: blur(80px);
+            opacity: 0.85;
+        }
+
+        .blob {
+            position: absolute;
+            border-radius: 50%;
+            animation: drift 12s infinite alternate ease-in-out;
+        }
+
+        .blob-1 {
+            width: 380px;
+            height: 380px;
+            background: radial-gradient(circle, #4285f4, transparent 70%);
+            top: -10%;
+            left: -10%;
+        }
+
+        .blob-2 {
+            width: 420px;
+            height: 420px;
+            background: radial-gradient(circle, #9b72cb, transparent 70%);
+            bottom: -15%;
+            right: -10%;
+            animation-delay: -4s;
+        }
+
+        .blob-3 {
+            width: 320px;
+            height: 320px;
+            background: radial-gradient(circle, #d96570, transparent 70%);
+            top: 40%;
+            left: 55%;
+            animation-delay: -8s;
+        }
+
+        /* Floating Geometric Shapes & Sparkles */
+        .shapes {
+            position: absolute;
+            inset: 0;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        .shape {
+            position: absolute;
+            opacity: 0.4;
+            animation: floatShape 9s infinite ease-in-out;
+        }
+
+        .shape.ring {
+            width: 60px;
+            height: 60px;
+            border: 3px solid #6ea8fe;
+            border-radius: 50%;
+            top: 18%;
+            left: 15%;
+        }
+
+        .shape.diamond {
+            width: 40px;
+            height: 40px;
+            border: 3px solid #c58af9;
+            transform: rotate(45deg);
+            bottom: 22%;
+            left: 20%;
+            animation-delay: -3s;
+        }
+
+        .shape.pill {
+            width: 80px;
+            height: 28px;
+            border-radius: 50px;
+            background: linear-gradient(90deg, #4285f4, #d96570);
+            top: 25%;
+            right: 18%;
+            animation-delay: -5s;
+        }
+
+        .sparkle {
+            position: absolute;
+            width: 28px;
+            height: 28px;
+            fill: #a8c7fa;
+            animation: pulseSpin 7s infinite ease-in-out;
+        }
+
+        .sparkle-1 { top: 15%; right: 28%; }
+        .sparkle-2 { bottom: 18%; right: 22%; width: 20px; height: 20px; fill: #f28b82; animation-delay: -2s; }
+
+        /* Cool Floating Smartphone Frame */
+        .phone-frame {
+            position: relative;
+            z-index: 2;
+            width: 320px;
+            height: 620px;
+            background: rgba(19, 23, 34, 0.72);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            border: 2px solid rgba(255, 255, 255, 0.16);
+            border-radius: 44px;
+            box-shadow: 
+                0 25px 60px rgba(0, 0, 0, 0.65),
+                0 0 40px rgba(66, 133, 244, 0.25),
+                inset 0 0 15px rgba(255, 255, 255, 0.05);
+            padding: 24px 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: space-between;
+            animation: phoneHover 6s infinite ease-in-out;
+        }
+
+        /* Phone Punch-Hole Camera */
+        .camera-cutout {
+            width: 14px;
+            height: 14px;
+            background: #06070a;
+            border-radius: 50%;
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            box-shadow: inset 0 0 4px #1a73e8;
+        }
+
+        /* Screen Content */
+        .screen-content {
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .gemini-star {
+            width: 54px;
+            height: 54px;
+            filter: drop-shadow(0 0 16px rgba(155, 114, 203, 0.8));
+            animation: pulseSpin 8s infinite ease-in-out;
+        }
+
+        h1 {
+            font-size: 1.75rem;
+            font-weight: 700;
+            line-height: 1.3;
+            background: linear-gradient(135deg, #6ea8fe 0%, #c58af9 50%, #f28b82 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .badge {
+            font-size: 0.8rem;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            padding: 6px 14px;
+            border-radius: 20px;
+            background: rgba(255, 255, 255, 0.07);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            color: #c4c7c5;
+        }
+
+        /* Phone Bottom Gesture Bar */
+        .home-bar {
+            width: 110px;
+            height: 5px;
+            background: rgba(255, 255, 255, 0.35);
+            border-radius: 10px;
+        }
+
+        /* Keyframe Animations */
+        @keyframes drift {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(45px, -35px) scale(1.18); }
+        }
+
+        @keyframes floatShape {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-22px) rotate(12deg); }
+        }
+
+        @keyframes pulseSpin {
+            0%, 100% { transform: scale(1) rotate(0deg); }
+            50% { transform: scale(1.15) rotate(180deg); }
+        }
+
+        @keyframes phoneHover {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-14px); }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Colorful Gemini Aurora Glow -->
+    <div class="aurora-bg">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+
+    <!-- Floating Shapes & Sparkles -->
+    <div class="shapes">
+        <div class="shape ring"></div>
+        <div class="shape diamond"></div>
+        <div class="shape pill"></div>
+
+        <svg class="sparkle sparkle-1" viewBox="0 0 24 24">
+            <path d="M12 2C12.5 7.5 16.5 11.5 22 12C16.5 12.5 12.5 16.5 12 22C11.5 16.5 7.5 12.5 2 12C7.5 11.5 11.5 7.5 12 2Z"/>
+        </svg>
+        <svg class="sparkle sparkle-2" viewBox="0 0 24 24">
+            <path d="M12 2C12.5 7.5 16.5 11.5 22 12C16.5 12.5 12.5 16.5 12 22C11.5 16.5 7.5 12.5 2 12C7.5 11.5 11.5 7.5 12 2Z"/>
+        </svg>
+    </div>
+
+    <!-- Cool Floating Smartphone -->
+    <div class="phone-frame">
+        <div class="camera-cutout"></div>
+
+        <div class="screen-content">
+            <svg class="gemini-star" viewBox="0 0 24 24">
+                <defs>
+                    <linearGradient id="gemGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#4285f4"/>
+                        <stop offset="50%" stop-color="#9b72cb"/>
+                        <stop offset="100%" stop-color="#d96570"/>
+                    </linearGradient>
+                </defs>
+                <path fill="url(#gemGrad)" d="M12 1C12.7 7.2 16.8 11.3 23 12C16.8 12.7 12.7 16.8 12 23C11.3 16.8 7.2 12.7 1 12C7.2 11.3 11.3 7.2 12 1Z"/>
+            </svg>
+
+            <h1>My very own website made in GitHub</h1>
+            <span class="badge">Live on GitHub Pages</span>
+        </div>
+
+        <div class="home-bar"></div>
+    </div>
+
+</body>
+</html>
